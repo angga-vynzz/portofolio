@@ -1,0 +1,1432 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Angga Xpplg 3 – Front-end Developer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      --yellow: #f5a623;
+      --yellow-glow: rgba(245, 166, 35, 0.22);
+      --sidebar-w: 230px;
+      --radius: 12px;
+      --tr: 0.32s cubic-bezier(.4, 0, .2, 1);
+    }
+    [data-theme="light"] {
+      --bg: #f0f2f5;
+      --surface: #ffffff;
+      --surface2: #f7f8fa;
+      --border: #e5e7eb;
+      --text: #1a1a2e;
+      --muted: #6b7280;
+      --shadow: 0 2px 14px rgba(0, 0, 0, 0.07);
+      --shadow-lg: 0 8px 28px rgba(0, 0, 0, 0.10);
+      --nav-bg: rgba(255, 255, 255, 0.93);
+      --overlay: rgba(0, 0, 0, 0.35);
+    }
+    [data-theme="dark"] {
+      --bg: #0e1117;
+      --surface: #181c28;
+      --surface2: #1f2333;
+      --border: #2a2f45;
+      --text: #e2e4ef;
+      --muted: #737894;
+      --shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 8px 28px rgba(0, 0, 0, 0.55);
+      --nav-bg: rgba(24, 28, 40, 0.96);
+      --overlay: rgba(0, 0, 0, 0.65);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      transition: background var(--tr), color var(--tr);
+    }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+    ::-webkit-scrollbar {
+      width: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--yellow);
+      border-radius: 10px;
+    }
+
+    /* ── LAYOUT ── */
+    .layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      width: var(--sidebar-w);
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px 20px;
+      z-index: 250;
+      box-shadow: var(--shadow);
+      transition: transform var(--tr), box-shadow var(--tr), background var(--tr);
+    }
+    .sidebar.collapsed {
+      transform: translateX(-100%);
+      box-shadow: none;
+    }
+
+    /* close button */
+    .sidebar-close-btn {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 30px;
+      height: 30px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text);
+      font-size: 0.9rem;
+      transition: all 0.2s;
+      z-index: 5;
+    }
+    .sidebar-close-btn:hover {
+      background: #ef4444;
+      color: #fff;
+      border-color: #ef4444;
+    }
+
+    .s-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--overlay);
+      z-index: 240;
+      opacity: 0;
+      transition: opacity .3s;
+    }
+    .s-overlay.show {
+      display: block;
+      opacity: 1;
+    }
+
+    .s-avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      border: 3px solid var(--yellow);
+      background: var(--surface2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.9rem;
+      color: var(--muted);
+      margin-bottom: 9px;
+      flex-shrink: 0;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .s-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .s-name {
+      font-weight: 700;
+      font-size: .87rem;
+      text-align: center;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .s-role {
+      font-size: .69rem;
+      color: var(--muted);
+      margin-bottom: 11px;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .s-social {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .s-social a {
+      width: 27px;
+      height: 27px;
+      border-radius: 50%;
+      background: var(--yellow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: .63rem;
+      transition: transform .2s, background .2s;
+    }
+    .s-social a:hover {
+      transform: scale(1.15);
+      background: var(--text);
+    }
+    .s-badges {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 9px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .badge {
+      font-size: .61rem;
+      padding: 3px 10px;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+    .b-y {
+      background: var(--yellow);
+      color: #fff;
+    }
+    .b-g {
+      background: var(--surface2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .s-location {
+      font-size: .67rem;
+      color: var(--muted);
+      margin-bottom: 9px;
+    }
+    .s-divider {
+      width: 100%;
+      height: 1px;
+      background: var(--border);
+      margin: 9px 0;
+    }
+    .s-heading {
+      font-size: .68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text);
+      align-self: flex-start;
+      margin-bottom: 7px;
+      white-space: nowrap;
+    }
+    .bar-list {
+      width: 100%;
+      margin-bottom: 9px;
+    }
+    .bar-item {
+      margin-bottom: 7px;
+    }
+    .bar-lbl {
+      display: flex;
+      justify-content: space-between;
+      font-size: .67rem;
+      margin-bottom: 3px;
+      color: var(--text);
+    }
+    .bar-track {
+      background: var(--surface2);
+      border-radius: 10px;
+      height: 5px;
+    }
+    .bar-fill {
+      height: 5px;
+      border-radius: 10px;
+      background: var(--yellow);
+      transition: width 1.2s ease;
+    }
+    .extra-list {
+      width: 100%;
+      margin-bottom: 9px;
+      list-style: none;
+    }
+    .extra-list li {
+      font-size: .68rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+      padding-left: 13px;
+      position: relative;
+    }
+    .extra-list li::before {
+      content: '•';
+      color: var(--yellow);
+      position: absolute;
+      left: 0;
+      font-weight: 700;
+    }
+    .btn-dl {
+      background: var(--yellow);
+      color: #fff;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 20px;
+      font-size: .72rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 7px;
+      white-space: nowrap;
+      transition: opacity .2s, transform .2s;
+    }
+    .btn-dl:hover {
+      opacity: .88;
+      transform: translateY(-2px);
+    }
+
+    /* ── RIGHT NAV ── */
+    .r-nav {
+      position: fixed;
+      right: 14px;
+      top: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      box-shadow: var(--shadow);
+      padding: 14px 8px;
+      z-index: 200;
+      transition: background var(--tr);
+      align-items: center;
+    }
+    .r-nav a {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: .82rem;
+      transition: background .2s, color .2s;
+      position: relative;
+    }
+    .r-nav a:hover,
+    .r-nav a.active {
+      background: var(--yellow);
+      color: #fff;
+    }
+    .r-nav a::before {
+      content: attr(data-tip);
+      position: absolute;
+      right: 44px;
+      background: var(--text);
+      color: var(--surface);
+      font-size: .62rem;
+      padding: 3px 7px;
+      border-radius: 5px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(6px);
+      transition: opacity .2s, transform .2s;
+    }
+    .r-nav a:hover::before {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* Theme switch bulat */
+    .theme-switch {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      margin-top: 4px;
+      transition: all 0.2s;
+    }
+    .theme-switch i {
+      font-size: 0.85rem;
+      color: var(--yellow);
+    }
+    [data-theme="dark"] .theme-switch i {
+      color: #cbd5e1;
+    }
+    .theme-switch:hover {
+      border-color: var(--yellow);
+    }
+
+    /* ── MAIN ── */
+    .main {
+      flex: 1;
+      margin-left: var(--sidebar-w);
+      padding: 26px 34px 60px;
+      transition: margin-left var(--tr);
+      min-width: 0;
+    }
+    .main.wide {
+      margin-left: 0;
+    }
+
+    /* Hamburger */
+    .hamburger {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      border: none;
+      background: var(--surface2);
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: background .2s, color .2s;
+      flex-shrink: 0;
+      margin-bottom: 16px;
+    }
+    .hamburger:hover {
+      background: var(--yellow);
+      color: #fff;
+    }
+    .hamburger span {
+      display: block;
+      width: 18px;
+      height: 2px;
+      background: currentColor;
+      border-radius: 2px;
+      transition: transform .3s, opacity .3s, width .3s;
+      transform-origin: center;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 40px 46px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      overflow: hidden;
+      position: relative;
+      min-height: 210px;
+      box-shadow: var(--shadow);
+      transition: background var(--tr);
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      right: 180px;
+      top: -50px;
+      width: 290px;
+      height: 290px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--yellow-glow) 0%, transparent 68%);
+      pointer-events: none;
+    }
+    .hero-dots {
+      position: absolute;
+      right: 205px;
+      bottom: 26px;
+      display: grid;
+      grid-template-columns: repeat(5, 8px);
+      gap: 5px;
+    }
+    .hero-dots span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(245, 166, 35, .28);
+      display: block;
+    }
+    .hero-left {
+      flex: 1;
+      z-index: 1;
+    }
+    .h-greet {
+      font-size: .69rem;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .h-name {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.1;
+      margin-bottom: 2px;
+    }
+    .h-title {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--yellow);
+      margin-bottom: 13px;
+    }
+    .h-desc {
+      font-size: .77rem;
+      color: var(--muted);
+      max-width: 355px;
+      line-height: 1.78;
+      margin-bottom: 20px;
+    }
+    .btn-p {
+      background: var(--yellow);
+      color: #fff;
+      border: none;
+      padding: 10px 24px;
+      border-radius: 22px;
+      font-size: .77rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 4px 14px var(--yellow-glow);
+      transition: opacity .2s, transform .2s;
+    }
+    .btn-p:hover {
+      opacity: .88;
+      transform: translateY(-2px);
+    }
+    .hero-img {
+      width: 175px;
+      height: 210px;
+      border-radius: 12px;
+      flex-shrink: 0;
+      background: var(--surface2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: 22px;
+      border: 2px solid var(--border);
+      overflow: hidden;
+    }
+    .hero-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* ── ABOUT ── */
+    .about {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 40px 46px;
+      margin-bottom: 20px;
+      display: flex;
+      gap: 34px;
+      align-items: center;
+      box-shadow: var(--shadow);
+      transition: background var(--tr);
+    }
+    .about-img {
+      width: 185px;
+      height: 210px;
+      border-radius: 12px;
+      flex-shrink: 0;
+      background: var(--surface2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--border);
+      overflow: hidden;
+    }
+    .about-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .sec-h {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 16px;
+      position: relative;
+      display: inline-block;
+    }
+    .sec-h::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 34px;
+      height: 3px;
+      background: var(--yellow);
+      border-radius: 2px;
+    }
+    .about p {
+      font-size: .79rem;
+      color: var(--muted);
+      line-height: 1.85;
+      margin-top: 12px;
+      margin-bottom: 16px;
+    }
+    .btn-o {
+      background: transparent;
+      border: 2px solid var(--yellow);
+      color: var(--yellow);
+      padding: 7px 20px;
+      border-radius: 20px;
+      font-size: .74rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-block;
+      transition: all .2s;
+    }
+    .btn-o:hover {
+      background: var(--yellow);
+      color: #fff;
+    }
+
+    /* ── SECTION ── */
+    .sec-wrap {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 38px 46px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      transition: background var(--tr);
+    }
+    .sec-title {
+      text-align: center;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 5px;
+    }
+    .sec-sub {
+      text-align: center;
+      font-size: .73rem;
+      color: var(--muted);
+      margin-bottom: 26px;
+      max-width: 470px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.7;
+    }
+
+    /* ── SKILL CARDS ── */
+    .skill-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      margin-bottom: 15px;
+    }
+    .skill-grid-2 {
+      grid-template-columns: repeat(2, 1fr);
+      max-width: 66%;
+      margin: 0 auto;
+    }
+    .sk-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 17px;
+      background: var(--surface2);
+      transition: box-shadow .25s, transform .25s, border-color .25s;
+      position: relative;
+      overflow: hidden;
+    }
+    .sk-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--yellow);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .3s;
+    }
+    .sk-card:hover {
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-3px);
+      border-color: var(--yellow);
+    }
+    .sk-card:hover::after {
+      transform: scaleX(1);
+    }
+    .sk-card.feat {
+      border-color: var(--yellow);
+    }
+    .sk-card.feat::after {
+      transform: scaleX(1);
+    }
+    .hot {
+      position: absolute;
+      top: 11px;
+      right: 11px;
+      background: var(--yellow);
+      color: #fff;
+      font-size: .57rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 10px;
+      text-transform: uppercase;
+      letter-spacing: .4px;
+    }
+    .sk-icon {
+      font-size: 1.8rem;
+      margin-bottom: 6px;
+    }
+    .sk-card h3 {
+      font-size: .88rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 5px;
+    }
+    .sk-desc {
+      font-size: .69rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+    .sk-list {
+      list-style: none;
+    }
+    .sk-list li {
+      font-size: .69rem;
+      color: var(--text);
+      margin-bottom: 4px;
+      padding-left: 14px;
+      position: relative;
+    }
+    .sk-list li::before {
+      content: '✓';
+      color: var(--yellow);
+      position: absolute;
+      left: 0;
+      font-weight: 700;
+    }
+    .sk-prog {
+      margin-top: 11px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .sp-l {
+      font-size: .61rem;
+      color: var(--muted);
+      width: 32px;
+    }
+    .sp-t {
+      flex: 1;
+      background: var(--border);
+      border-radius: 10px;
+      height: 5px;
+    }
+    .sp-f {
+      height: 5px;
+      border-radius: 10px;
+      background: var(--yellow);
+    }
+    .sp-p {
+      font-size: .61rem;
+      color: var(--muted);
+      width: 26px;
+      text-align: right;
+    }
+
+    /* ── PROJECTS ── */
+    .proj-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+    }
+    .proj-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px 17px;
+      background: var(--surface2);
+      text-align: center;
+      cursor: pointer;
+      transition: box-shadow .25s, transform .25s, border-color .25s;
+    }
+    .proj-card:hover {
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-3px);
+      border-color: var(--yellow);
+    }
+    .proj-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--yellow-glow), rgba(245, 166, 35, .12));
+      border: 1px solid rgba(245, 166, 35, .28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
+      margin: 0 auto 11px;
+    }
+    .proj-card h3 {
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+    .proj-card p {
+      font-size: .69rem;
+      color: var(--muted);
+    }
+    a.proj-card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* ── CONTACT ── */
+    .ct-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 38px;
+    }
+    .ct-label {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+    .fg {
+      margin-bottom: 11px;
+    }
+    .fg input,
+    .fg textarea {
+      width: 100%;
+      padding: 10px 13px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: 'Poppins', sans-serif;
+      font-size: .75rem;
+      color: var(--text);
+      background: var(--surface2);
+      outline: none;
+      transition: border-color .2s, background .2s;
+    }
+    .fg input:focus,
+    .fg textarea:focus {
+      border-color: var(--yellow);
+      background: var(--surface);
+    }
+    .fg textarea {
+      height: 90px;
+      resize: none;
+    }
+    .ci-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 15px;
+      margin-bottom: 11px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: var(--surface2);
+      transition: border-color .2s;
+    }
+    .ci-card:hover {
+      border-color: var(--yellow);
+    }
+    .ci-ic {
+      width: 33px;
+      height: 33px;
+      border-radius: 50%;
+      background: var(--yellow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: .78rem;
+      flex-shrink: 0;
+    }
+    .ci-txt {
+      font-size: .72rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .ci-txt strong {
+      color: var(--text);
+    }
+
+    .map-box {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      height: 180px;
+      overflow: hidden;
+      margin-top: 18px;
+      margin-bottom: 20px;
+      position: relative;
+      cursor: pointer;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .map-box:hover {
+      border-color: var(--yellow);
+      box-shadow: var(--shadow-lg);
+    }
+    .map-box iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      pointer-events: none;
+    }
+    .map-overlay-trigger {
+      position: absolute;
+      inset: 0;
+      background: transparent;
+      z-index: 2;
+    }
+    .footer {
+      text-align: center;
+      font-size: .7rem;
+      color: var(--muted);
+      padding: 16px 0 6px;
+      border-top: 1px solid var(--border);
+    }
+    .footer span {
+      color: var(--yellow);
+      font-weight: 600;
+    }
+
+    /* ── PDF & MAP VIEWER ── */
+    .pdf-overlay,
+    .map-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      z-index: 1000;
+      backdrop-filter: blur(5px);
+    }
+    .pdf-overlay.show,
+    .map-overlay.show {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pdf-container,
+    .map-container {
+      background: var(--surface);
+      border-radius: var(--radius);
+      width: 90%;
+      max-width: 900px;
+      height: 85vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-lg);
+      animation: fadeUp 0.3s ease;
+    }
+    .map-container {
+      max-width: 950px;
+      height: 80vh;
+    }
+    .pdf-header,
+    .map-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .pdf-title,
+    .map-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .pdf-close,
+    .map-close {
+      width: 35px;
+      height: 35px;
+      border-radius: 8px;
+      border: none;
+      background: var(--surface2);
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      transition: all 0.2s;
+    }
+    .pdf-close:hover,
+    .map-close:hover {
+      background: #ef4444;
+      color: #fff;
+    }
+    .pdf-frame,
+    .map-frame {
+      flex: 1;
+      border: none;
+      border-radius: 0 0 var(--radius) var(--radius);
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .hero {
+      animation: fadeUp .5s ease .05s both;
+    }
+    .about {
+      animation: fadeUp .5s ease .12s both;
+    }
+    .sec-wrap {
+      animation: fadeUp .5s ease .18s both;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:900px) {
+      .main {
+        margin-left: 0;
+        padding: 18px 14px 50px;
+      }
+      .sidebar {
+        transform: translateX(-100%);
+      }
+      .sidebar.mob-open {
+        transform: translateX(0);
+      }
+      .hero {
+        flex-direction: column;
+        padding: 26px 18px;
+      }
+      .hero-img {
+        margin: 18px 0 0;
+        width: 125px;
+        height: 145px;
+      }
+      .about {
+        flex-direction: column;
+        padding: 26px 18px;
+      }
+      .skill-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .skill-grid-2 {
+        max-width: 100%;
+        grid-template-columns: 1fr 1fr;
+      }
+      .proj-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .ct-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media(max-width:520px) {
+      .skill-grid,
+      .proj-grid {
+        grid-template-columns: 1fr;
+      }
+      .skill-grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="s-overlay" id="sOverlay"></div>
+
+  <!-- LAYOUT -->
+  <div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <button class="sidebar-close-btn" id="sidebarCloseBtn" title="Tutup sidebar">
+        <i class="fas fa-times"></i>
+      </button>
+      <div class="s-avatar">
+        <img src="vynzz.jpeg" alt="Avatar Angga">
+      </div>
+      <div class="s-name">Angga Xpplg 3</div>
+      <div class="s-role">Front End Developer</div>
+      <div class="s-social">
+        <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" title="GitHub"><i class="fab fa-github"></i></a>
+        <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+      <div class="s-badges">
+        <span class="badge b-y">Hire Me</span>
+        <span class="badge b-g">Available</span>
+      </div>
+      <div class="s-location">📍 Angga, Indonesia</div>
+
+      <div class="s-divider"></div>
+      <div class="s-heading">Languages</div>
+      <div class="bar-list">
+        <div class="bar-item"><div class="bar-lbl"><span>Indonesian</span><span>100%</span></div><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div></div>
+        <div class="bar-item"><div class="bar-lbl"><span>Java</span><span>35%</span></div><div class="bar-track"><div class="bar-fill" style="width:35%"></div></div></div>
+        <div class="bar-item"><div class="bar-lbl"><span>English</span><span>60%</span></div><div class="bar-track"><div class="bar-fill" style="width:60%"></div></div></div>
+      </div>
+
+      <div class="s-divider"></div>
+      <div class="s-heading">Skills</div>
+      <div class="bar-list">
+        <div class="bar-item"><div class="bar-lbl"><span>Html</span><span>44%</span></div><div class="bar-track"><div class="bar-fill" style="width:44%"></div></div></div>
+        <div class="bar-item"><div class="bar-lbl"><span>CSS</span><span>90%</span></div><div class="bar-track"><div class="bar-fill" style="width:90%"></div></div></div>
+        <div class="bar-item"><div class="bar-lbl"><span>JS</span><span>44%</span></div><div class="bar-track"><div class="bar-fill" style="width:44%"></div></div></div>
+        <div class="bar-item"><div class="bar-lbl"><span>Github</span><span>75%</span></div><div class="bar-track"><div class="bar-fill" style="width:75%"></div></div></div>
+        <div class="bar-item"><div class="bar-lbl"><span>Bootstrap</span><span>90%</span></div><div class="bar-track"><div class="bar-fill" style="width:90%"></div></div></div>
+      </div>
+
+      <div class="s-divider"></div>
+      <div class="s-heading">Extra Skills</div>
+      <ul class="extra-list">
+        <li>Photoshop, Illustration</li>
+        <li>Blanco, Sacs, Loox</li>
+        <li>Slack, Webwork, Hours</li>
+        <li>GIT Knowledge</li>
+      </ul>
+
+      <button class="btn-dl"><i class="fas fa-download"></i> Download CV</button>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main" id="mainC">
+      <!-- Hamburger button -->
+      <button class="hamburger" id="hamburger" aria-label="Toggle sidebar">
+        <span></span><span></span><span></span>
+      </button>
+
+      <!-- HERO -->
+      <section class="hero" id="hero">
+        <div class="hero-left">
+          <div class="h-greet">Hello, I am</div>
+          <h1 class="h-name">I'm Angga Xpplg 3</h1>
+          <h2 class="h-title">Front-end Developer</h2>
+          <p class="h-desc">Lorem Ipsum Dolor Sit Amet, Consectetur Adipiscing Elit. Volutpat Feugiat Pharetra Lacoreet, Natoque Rutrum Semper. Deli Delport Eros Nunc Luctus.</p>
+          <a href="#projects" class="btn-p"><i class="fas fa-eye"></i> View Projects</a>
+        </div>
+        <div class="hero-dots"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        <div class="hero-img">
+          <img src="lynn.jpeg" alt="Foto Angga">
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section class="about" id="about">
+        <div class="about-img">
+          <img src="anov.jpeg" alt="About Angga">
+        </div>
+        <div>
+          <div class="sec-h">About Me</div>
+          <p>I Am Angga, A Software Engineering Student With A Strong Passion For Technology, Especially In Web Development. I Enjoy Learning New Things And Continuously Improving My Skills To Create User Interfaces That Are Both Visually Appealing And Functional.</p>
+          <p>I Believe That Technology Can Provide Real Solutions, And I Strive To Grow Into A Creative And Impactful Developer.</p>
+          <a href="#" class="btn-o" id="readMoreBtn">Read More</a>
+        </div>
+      </section>
+
+      <!-- SKILLS -->
+      <section class="sec-wrap" id="skills">
+        <div class="sec-title">My Skill</div>
+        <p class="sec-sub">Amet Minim Mollit Non Deserunt Ullamco Est Aliqua Dolor Do Amet Sint. Velit Officia Consequat Duis Enim Velit Mollit. Lorem Ipsum.</p>
+        <div class="skill-grid">
+          <div class="sk-card feat">
+            <span class="hot">Most Popular</span>
+            <div class="sk-icon">🌐</div><h3>HTML</h3>
+            <p class="sk-desc">For Most Businesses That Want To Optimize Web Queries</p>
+            <ul class="sk-list"><li>Html Structure</li><li>Semantic HTML</li><li>Forms</li><li>Media Integration</li><li>Tables</li><li>Navigation &amp; Linking</li><li>SEO</li><li>Accessibility</li></ul>
+            <div class="sk-prog"><span class="sp-l">Html</span><div class="sp-t"><div class="sp-f" style="width:90%"></div></div><span class="sp-p">90%</span></div>
+          </div>
+          <div class="sk-card">
+            <div class="sk-icon">🎨</div><h3>CSS</h3>
+            <p class="sk-desc">For Most Businesses That Want To Optimize Web Queries</p>
+            <ul class="sk-list"><li>Box Model &amp; Layout</li><li>Flexbox &amp; Grid</li><li>Responsive Design</li><li>Typography &amp; Styling</li><li>Transitions &amp; Animations</li><li>Maintainable Styling</li><li>Clean &amp; Scalable CSS</li></ul>
+            <div class="sk-prog"><span class="sp-l">CSS</span><div class="sp-t"><div class="sp-f" style="width:88%"></div></div><span class="sp-p">88%</span></div>
+          </div>
+          <div class="sk-card">
+            <div class="sk-icon">⚡</div><h3>Java Script</h3>
+            <p class="sk-desc">For Most Businesses That Work To Optimize Web Queries</p>
+            <ul class="sk-list"><li>UI Design</li><li>Web Development</li><li>Logo Design</li><li>Seo Optimization</li><li>WordPress Integration</li><li>11 Websites</li><li>Unlimited User</li><li>20 GB Bandwidth</li></ul>
+            <div class="sk-prog"><span class="sp-l">JS</span><div class="sp-t"><div class="sp-f" style="width:85%"></div></div><span class="sp-p">85%</span></div>
+          </div>
+        </div>
+        <div class="skill-grid skill-grid-2">
+          <div class="sk-card">
+            <div class="sk-icon">🅱️</div><h3>Bootstrap</h3>
+            <p class="sk-desc">For Most Businesses That Want To Optimize Web Queries</p>
+            <ul class="sk-list"><li>Responsive Web Design</li><li>Grid System</li><li>Navbar &amp; Components</li><li>Buttons</li><li>Card</li><li>Utility Classes</li><li>Mobile-First Coding</li><li>Accessibility</li></ul>
+            <div class="sk-prog"><span class="sp-l">BS</span><div class="sp-t"><div class="sp-f" style="width:85%"></div></div><span class="sp-p">85%</span></div>
+          </div>
+          <div class="sk-card">
+            <div class="sk-icon">🐍</div><h3>Python</h3>
+            <p class="sk-desc">For Most Businesses That Want To Optimize Web Queries</p>
+            <ul class="sk-list"><li>Basic Python</li><li>Data Type &amp; Variables</li><li>Conditional</li><li>Loops</li><li>Functions</li><li>File Handling</li><li>Basic OOP</li><li>UI</li></ul>
+            <div class="sk-prog"><span class="sp-l">Py</span><div class="sp-t"><div class="sp-f" style="width:75%"></div></div><span class="sp-p">75%</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROJECTS -->
+      <section class="sec-wrap" id="projects">
+        <div class="sec-title">My Projek</div>
+        <p class="sec-sub">Amet Minim Mollit Non Deserunt Ullamco Est Aliqua Dolor Do Amet Sint. Velit Officia Consequat Duis Enim Velit Mollit. Lorem Ipsum.</p>
+        <div class="proj-grid">
+          <a class="proj-card" href="projek1.html"><div class="proj-icon">💻</div><h3>Projek 1, Kolaborasi</h3><p>Front Tends To Branding</p></a>
+          <a class="proj-card" href="landing-page-school.html"><div class="proj-icon">🏫</div><h3>Landing Page School</h3><p>Mobile Type, Website Design</p></a>
+          <a class="proj-card" href="environment.html"><div class="proj-icon">🌿</div><h3>Environment</h3><p>Environment</p></a>
+          <a class="proj-card" href="landing-page-assignment4.html"><div class="proj-icon">📋</div><h3>Landing Page Assignment 4</h3><p>Business Solution</p></a>
+          <a class="proj-card" href="sneakers-custom.html"><div class="proj-icon">👟</div><h3>Sneakers Custom</h3><p>Sneakers</p></a>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section class="sec-wrap" id="contact">
+        <div class="ct-grid">
+          <div>
+            <div class="ct-label">Leave Us Your Info</div>
+            <div class="fg"><input type="text" placeholder="Your Full Name (Required)"></div>
+            <div class="fg"><input type="email" placeholder="Your Email (Required)"></div>
+            <div class="fg"><input type="text" placeholder="Subject"></div>
+            <div class="fg"><textarea placeholder="Your Message"></textarea></div>
+            <button class="btn-p" style="margin-top:4px;"><i class="fas fa-paper-plane"></i> Send Message</button>
+          </div>
+          <div>
+            <div class="ct-label">Contact Information</div>
+            <div class="ci-card"><div class="ci-ic"><i class="fas fa-map-marker-alt"></i></div><div class="ci-txt"><strong>Address</strong><br>Country: Indonesia<br>City: Gladaksari<br>Dk MagaK, Ngadirojo</div></div>
+            <div class="ci-card"><div class="ci-ic"><i class="fas fa-envelope"></i></div><div class="ci-txt"><strong>Email / Social</strong><br>Email: angga@dev.com<br>Skype: @angga.dev<br>Telegram: @anggadev</div></div>
+            <div class="ci-card"><div class="ci-ic"><i class="fas fa-phone"></i></div><div class="ci-txt"><strong>Phone</strong><br>Support: 1000<br>Office: +62 812-3456-7890<br>Personal: +62 877-1234-5678</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Map -->
+      <div class="map-box" id="mapThumb">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2512.5296703267054!2d110.4924947831223!3d-7.4251688701695695!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7a7b815ae35ecb%3A0x54c7bbe54f9ab298!2sDk%20MagaK.%20Ds%20NGADIROJO.%20GLADAKSARI!5e0!3m2!1sid!2sid!4v1778069702294!5m2!1sid!2sid" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <div class="map-overlay-trigger" id="openMapBtn" title="Klik untuk memperbesar peta"></div>
+      </div>
+
+      <footer class="footer">2025 All Rights Reserved <span>@AnggaDev</span></footer>
+    </main>
+  </div>
+
+  <!-- RIGHT NAV -->
+  <nav class="r-nav" id="rightNav">
+    <a href="#hero" class="active" data-tip="Home"><i class="fas fa-home"></i></a>
+    <a href="#about" data-tip="About"><i class="fas fa-user"></i></a>
+    <a href="#skills" data-tip="Skills"><i class="fas fa-code"></i></a>
+    <a href="#projects" data-tip="Projects"><i class="fas fa-briefcase"></i></a>
+    <a href="#contact" data-tip="Contact"><i class="fas fa-envelope"></i></a>
+    <div class="theme-switch" id="themeSwitch" title="Ubah tema">
+      <i class="fas fa-sun"></i>
+    </div>
+  </nav>
+
+  <!-- PDF VIEWER -->
+  <div class="pdf-overlay" id="pdfOverlay">
+    <div class="pdf-container">
+      <div class="pdf-header">
+        <span class="pdf-title">📄 My Journey Creating a Portfolio Website</span>
+        <button class="pdf-close" id="pdfClose" title="Close PDF"><i class="fas fa-times"></i></button>
+      </div>
+      <iframe class="pdf-frame" id="pdfFrame" src="" title="PDF Viewer"></iframe>
+    </div>
+  </div>
+
+  <!-- MAP VIEWER -->
+  <div class="map-overlay" id="mapOverlay">
+    <div class="map-container">
+      <div class="map-header">
+        <span class="map-title">📍 Lokasi di Google Maps</span>
+        <button class="map-close" id="mapClose" title="Tutup peta"><i class="fas fa-times"></i></button>
+      </div>
+      <iframe class="map-frame" id="mapFrame" src="" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Google Maps"></iframe>
+    </div>
+  </div>
+
+  <script>
+    const html = document.documentElement;
+    const sidebar = document.getElementById('sidebar');
+    const mainC = document.getElementById('mainC');
+    const hamburger = document.getElementById('hamburger');
+    const overlay = document.getElementById('sOverlay');
+    const themeSwitch = document.getElementById('themeSwitch');
+    const themeIcon = themeSwitch.querySelector('i');
+    const sidebarCloseBtn = document.getElementById('sidebarCloseBtn');
+
+    const saved = localStorage.getItem('pf-theme') || 'light';
+    html.setAttribute('data-theme', saved);
+    updateThemeIcon(saved);
+
+    function updateThemeIcon(theme) {
+      themeIcon.className = theme === 'dark' ? 'fas fa-moon' : 'fas fa-sun';
+    }
+
+    const isMob = () => window.innerWidth <= 900;
+
+    function initSidebar() {
+      if (isMob()) {
+        sidebar.classList.remove('collapsed');
+        mainC.classList.remove('wide');
+        sidebar.classList.remove('mob-open');
+        overlay.classList.remove('show');
+      } else {
+        const ds = localStorage.getItem('pf-sidebar');
+        if (ds === 'closed') {
+          sidebar.classList.add('collapsed');
+          mainC.classList.add('wide');
+        } else {
+          sidebar.classList.remove('collapsed');
+          mainC.classList.remove('wide');
+        }
+      }
+    }
+    initSidebar();
+    window.addEventListener('resize', initSidebar);
+
+    hamburger.addEventListener('click', () => {
+      if (isMob()) {
+        const isOpen = sidebar.classList.contains('mob-open');
+        sidebar.classList.toggle('mob-open', !isOpen);
+        overlay.classList.toggle('show', !isOpen);
+      } else {
+        const isClosed = sidebar.classList.contains('collapsed');
+        sidebar.classList.toggle('collapsed', !isClosed);
+        mainC.classList.toggle('wide', !isClosed);
+        localStorage.setItem('pf-sidebar', isClosed ? 'open' : 'closed');
+      }
+    });
+
+    sidebarCloseBtn.addEventListener('click', () => {
+      if (isMob()) {
+        sidebar.classList.remove('mob-open');
+        overlay.classList.remove('show');
+      } else {
+        sidebar.classList.add('collapsed');
+        mainC.classList.add('wide');
+        localStorage.setItem('pf-sidebar', 'closed');
+      }
+    });
+
+    overlay.addEventListener('click', () => {
+      sidebar.classList.remove('mob-open');
+      overlay.classList.remove('show');
+    });
+
+    themeSwitch.addEventListener('click', () => {
+      const cur = html.getAttribute('data-theme');
+      const next = cur === 'light' ? 'dark' : 'light';
+      html.setAttribute('data-theme', next);
+      localStorage.setItem('pf-theme', next);
+      updateThemeIcon(next);
+    });
+
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const t = document.querySelector(a.getAttribute('href'));
+        if (t) {
+          e.preventDefault();
+          t.scrollIntoView({ behavior: 'smooth' });
+          if (isMob()) {
+            sidebar.classList.remove('mob-open');
+            overlay.classList.remove('show');
+          }
+        }
+      });
+    });
+
+    const sections = document.querySelectorAll('section[id]');
+    function setActive() {
+      let cur = 'hero';
+      sections.forEach(s => { if (window.scrollY + 80 >= s.offsetTop) cur = s.id; });
+      document.querySelectorAll('.r-nav a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
+    }
+    window.addEventListener('scroll', setActive, { passive: true });
+    setActive();
+
+    /* PDF */
+    const readMoreBtn = document.getElementById('readMoreBtn');
+    const pdfOverlay = document.getElementById('pdfOverlay');
+    const pdfClose = document.getElementById('pdfClose');
+    const pdfFrame = document.getElementById('pdfFrame');
+
+    readMoreBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      pdfFrame.src = 'My Journey Creating a Portfolio Website.pdf';
+      pdfOverlay.classList.add('show');
+      document.body.style.overflow = 'hidden';
+    });
+
+    function closePDF() {
+      pdfOverlay.classList.remove('show');
+      pdfFrame.src = '';
+      document.body.style.overflow = '';
+    }
+    pdfClose.addEventListener('click', closePDF);
+    pdfOverlay.addEventListener('click', (e) => {
+      if (e.target === pdfOverlay) closePDF();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && pdfOverlay.classList.contains('show')) closePDF();
+    });
+
+    /* MAP */
+    const openMapBtn = document.getElementById('openMapBtn');
+    const mapOverlay = document.getElementById('mapOverlay');
+    const mapClose = document.getElementById('mapClose');
+    const mapFrame = document.getElementById('mapFrame');
+
+    function openMap() {
+      mapFrame.src = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2512.5296703267054!2d110.4924947831223!3d-7.4251688701695695!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7a7b815ae35ecb%3A0x54c7bbe54f9ab298!2sDk%20MagaK.%20Ds%20NGADIROJO.%20GLADAKSARI!5e0!3m2!1sid!2sid!4v1778069702294!5m2!1sid!2sid";
+      mapOverlay.classList.add('show');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeMap() {
+      mapOverlay.classList.remove('show');
+      mapFrame.src = '';
+      document.body.style.overflow = '';
+    }
+
+    openMapBtn.addEventListener('click', openMap);
+    mapClose.addEventListener('click', closeMap);
+    mapOverlay.addEventListener('click', (e) => {
+      if (e.target === mapOverlay) closeMap();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mapOverlay.classList.contains('show')) closeMap();
+    });
+  </script>
+</body>
+</html>

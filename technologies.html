@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Technologies | SoftCore</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
+      min-height: 100vh;
+      color: #1e293b;
+    }
+
+    /* Custom Cursor - Disabled on mobile */
+    @media (min-width: 769px) {
+      body {
+        cursor: none;
+      }
+      
+      .cursor {
+        width: 20px;
+        height: 20px;
+        border: 2px solid #ffffff;
+        border-radius: 50%;
+        position: fixed;
+        pointer-events: none;
+        z-index: 9999;
+        transition: all 0.1s ease;
+        transform: translate(-50%, -50%);
+        mix-blend-mode: difference;
+      }
+
+      .cursor-dot {
+        width: 6px;
+        height: 6px;
+        background: #06b6d4;
+        border-radius: 50%;
+        position: fixed;
+        pointer-events: none;
+        z-index: 9999;
+        transform: translate(-50%, -50%);
+        mix-blend-mode: normal;
+      }
+
+      .cursor.hover {
+        width: 50px;
+        height: 50px;
+        background: rgba(6, 182, 212, 0.2);
+        border-color: #06b6d4;
+      }
+    }
+
+    /* Hide cursor on mobile */
+    @media (max-width: 768px) {
+      .cursor, .cursor-dot {
+        display: none;
+      }
+    }
+
+    .navbar-wrapper {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 20px rgba(6, 182, 212, 0.1);
+      border-bottom: 1px solid rgba(6, 182, 212, 0.2);
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding: 0 32px;
+      }
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+    }
+
+    @media (min-width: 768px) {
+      .navbar {
+        padding: 20px 0;
+      }
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.5rem;
+      font-weight: 700;
+      font-family: 'Poppins', sans-serif;
+      color: #0f172a;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.3s ease;
+    }
+
+    @media (min-width: 768px) {
+      .logo {
+        font-size: 1.8rem;
+        gap: 10px;
+      }
+    }
+
+    .logo:hover {
+      transform: scale(1.05);
+    }
+
+    .logo i {
+      color: #06b6d4;
+      font-size: 1.8rem;
+    }
+
+    @media (min-width: 768px) {
+      .logo i {
+        font-size: 2rem;
+      }
+    }
+
+    .back-btn {
+      background: linear-gradient(135deg, #06b6d4, #3b82f6);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(6, 182, 212, 0.3);
+      white-space: nowrap;
+    }
+
+    @media (min-width: 768px) {
+      .back-btn {
+        padding: 12px 28px;
+        font-size: 1rem;
+      }
+    }
+
+    .back-btn::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.3);
+      transform: translate(-50%, -50%);
+      transition: width 0.5s, height 0.5s;
+    }
+
+    .back-btn:hover {
+      background: linear-gradient(135deg, #0891b2, #2563eb);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(6, 182, 212, 0.4);
+    }
+
+    .back-btn:hover::before {
+      width: 300px;
+      height: 300px;
+    }
+
+    .page-header {
+      text-align: center;
+      padding: 50px 0 40px;
+      color: white;
+    }
+
+    @media (min-width: 768px) {
+      .page-header {
+        padding: 80px 0 60px;
+      }
+    }
+
+    .page-header h1 {
+      font-size: 2rem;
+      font-family: 'Poppins', sans-serif;
+      margin-bottom: 15px;
+      animation: fadeInUp 1s ease;
+      text-shadow: 0 2px 10px rgba(6, 182, 212, 0.3);
+    }
+
+    @media (min-width: 768px) {
+      .page-header h1 {
+        font-size: 3rem;
+        margin-bottom: 20px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .page-header h1 {
+        font-size: 3.5rem;
+      }
+    }
+
+    .page-header p {
+      font-size: 1rem;
+      opacity: 0.95;
+      animation: fadeInUp 1s ease 0.2s both;
+      padding: 0 15px;
+    }
+
+    @media (min-width: 768px) {
+      .page-header p {
+        font-size: 1.2rem;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .page-header p {
+        font-size: 1.3rem;
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .tech-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 25px;
+      padding: 30px 0 60px;
+    }
+
+    @media (min-width: 640px) {
+      .tech-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .tech-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 35px;
+        padding: 40px 0 80px;
+      }
+    }
+
+    .tech-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 25px;
+      padding: 30px 25px;
+      box-shadow: 0 15px 30px rgba(6, 182, 212, 0.15);
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(6, 182, 212, 0.2);
+    }
+
+    @media (min-width: 768px) {
+      .tech-card {
+        border-radius: 30px;
+        padding: 40px 32px;
+      }
+    }
+
+    .tech-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, #06b6d4, #3b82f6, #8b5cf6);
+      transform: translateX(-100%);
+      transition: transform 0.5s ease;
+    }
+
+    .tech-card:hover::before {
+      transform: translateX(0);
+    }
+
+    @media (min-width: 1024px) {
+      .tech-card:hover {
+        transform: translateY(-20px) scale(1.02);
+        box-shadow: 0 40px 80px rgba(6, 182, 212, 0.3);
+        border-color: rgba(6, 182, 212, 0.4);
+      }
+    }
+
+    @media (max-width: 1023px) {
+      .tech-card:active {
+        transform: scale(0.98);
+        box-shadow: 0 20px 40px rgba(6, 182, 212, 0.25);
+      }
+    }
+
+    .tech-icon {
+      font-size: 2.8rem;
+      color: #06b6d4;
+      margin-bottom: 20px;
+      transition: all 0.5s ease;
+    }
+
+    @media (min-width: 768px) {
+      .tech-icon {
+        font-size: 3.5rem;
+        margin-bottom: 25px;
+      }
+    }
+
+    .tech-card:hover .tech-icon {
+      transform: scale(1.15) rotate(5deg);
+      color: #3b82f6;
+    }
+
+    .tech-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+      color: #0f172a;
+      transition: color 0.3s ease;
+    }
+
+    @media (min-width: 768px) {
+      .tech-card h3 {
+        font-size: 1.8rem;
+        margin-bottom: 15px;
+      }
+    }
+
+    .tech-card:hover h3 {
+      color: #06b6d4;
+    }
+
+    .tech-card p {
+      color: #475569;
+      line-height: 1.6;
+      margin-bottom: 20px;
+      font-size: 0.95rem;
+    }
+
+    @media (min-width: 768px) {
+      .tech-card p {
+        line-height: 1.7;
+        margin-bottom: 25px;
+        font-size: 1.05rem;
+      }
+    }
+
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    @media (min-width: 768px) {
+      .tech-tags {
+        gap: 10px;
+      }
+    }
+
+    .tag {
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.1), rgba(59, 130, 246, 0.1));
+      color: #0891b2;
+      padding: 5px 12px;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(6, 182, 212, 0.2);
+    }
+
+    @media (min-width: 768px) {
+      .tag {
+        padding: 6px 16px;
+        font-size: 0.9rem;
+      }
+    }
+
+    .tech-card:hover .tag {
+      background: linear-gradient(135deg, #06b6d4, #3b82f6);
+      color: white;
+      transform: scale(1.05);
+      border-color: transparent;
+    }
+
+    .stats-section {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      border-radius: 30px;
+      padding: 40px 25px;
+      margin: 30px 0;
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    @media (min-width: 768px) {
+      .stats-section {
+        border-radius: 40px;
+        padding: 60px 40px;
+        margin: 40px 0;
+      }
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 25px;
+      text-align: center;
+    }
+
+    @media (min-width: 640px) {
+      .stats-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 30px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .stats-grid {
+        gap: 40px;
+      }
+    }
+
+    .stat-item {
+      transition: all 0.3s ease;
+      cursor: pointer;
+      padding: 15px;
+      border-radius: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .stat-item {
+        padding: 20px;
+      }
+    }
+
+    .stat-item:hover {
+      transform: scale(1.05);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    @media (min-width: 1024px) {
+      .stat-item:hover {
+        transform: scale(1.1);
+      }
+    }
+
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      text-shadow: 0 2px 10px rgba(6, 182, 212, 0.5);
+    }
+
+    @media (min-width: 768px) {
+      .stat-number {
+        font-size: 3rem;
+        margin-bottom: 10px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .stat-number {
+        font-size: 3.5rem;
+      }
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      opacity: 0.95;
+    }
+
+    @media (min-width: 768px) {
+      .stat-label {
+        font-size: 1.1rem;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .stat-label {
+        font-size: 1.2rem;
+      }
+    }
+
+    /* Modal Styles */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(8px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 10000;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+      padding: 15px;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-content {
+      background: white;
+      border-radius: 25px;
+      padding: 30px 20px;
+      max-width: 600px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      position: relative;
+      transform: scale(0.7);
+      transition: all 0.3s ease;
+      box-shadow: 0 20px 60px rgba(6, 182, 212, 0.3);
+    }
+
+    @media (min-width: 768px) {
+      .modal-content {
+        border-radius: 30px;
+        padding: 40px;
+        width: 90%;
+      }
+    }
+
+    .modal-overlay.active .modal-content {
+      transform: scale(1);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 15px;
+      border-bottom: 2px solid rgba(6, 182, 212, 0.2);
+    }
+
+    @media (min-width: 768px) {
+      .modal-header {
+        gap: 15px;
+        margin-bottom: 25px;
+        padding-bottom: 20px;
+      }
+    }
+
+    .modal-header i {
+      font-size: 2rem;
+      color: #06b6d4;
+    }
+
+    @media (min-width: 768px) {
+      .modal-header i {
+        font-size: 2.5rem;
+      }
+    }
+
+    .modal-header h2 {
+      font-size: 1.5rem;
+      color: #0f172a;
+    }
+
+    @media (min-width: 768px) {
+      .modal-header h2 {
+        font-size: 2rem;
+      }
+    }
+
+    .modal-body {
+      color: #475569;
+      line-height: 1.7;
+      font-size: 0.95rem;
+    }
+
+    @media (min-width: 768px) {
+      .modal-body {
+        line-height: 1.8;
+        font-size: 1rem;
+      }
+    }
+
+    .modal-body h3 {
+      color: #0f172a;
+      margin: 20px 0 15px;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+    }
+
+    @media (min-width: 768px) {
+      .modal-body h3 {
+        font-size: 1.3rem;
+      }
+    }
+
+    .modal-body h3 i {
+      color: #06b6d4;
+      margin-right: 8px;
+      font-size: 1rem;
+    }
+
+    .modal-body ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .modal-body li {
+      padding: 6px 0;
+      padding-left: 22px;
+      position: relative;
+      font-size: 0.9rem;
+    }
+
+    @media (min-width: 768px) {
+      .modal-body li {
+        padding: 8px 0;
+        padding-left: 25px;
+        font-size: 1rem;
+      }
+    }
+
+    .modal-body li:before {
+      content: "▹";
+      color: #06b6d4;
+      font-weight: bold;
+      position: absolute;
+      left: 0;
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: none;
+      border: none;
+      font-size: 1.3rem;
+      cursor: pointer;
+      color: #94a3b8;
+      transition: all 0.3s ease;
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f1f5f9;
+    }
+
+    @media (min-width: 768px) {
+      .close-modal {
+        top: 20px;
+        right: 20px;
+        font-size: 1.5rem;
+        width: 40px;
+        height: 40px;
+      }
+    }
+
+    .close-modal:hover {
+      color: white;
+      background: #06b6d4;
+      transform: rotate(90deg);
+    }
+
+    .footer {
+      text-align: center;
+      padding: 30px 0;
+      color: white;
+      opacity: 0.9;
+      font-size: 0.9rem;
+    }
+
+    @media (min-width: 768px) {
+      .footer {
+        padding: 40px 0;
+        font-size: 1rem;
+      }
+    }
+
+    /* Touch device optimizations */
+    @media (hover: none) {
+      .tech-card:hover .tech-icon {
+        transform: none;
+      }
+      
+      .tech-card:active .tech-icon {
+        transform: scale(1.1);
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Custom Cursor - Only visible on desktop -->
+<div class="cursor"></div>
+<div class="cursor-dot"></div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modal">
+  <div class="modal-content">
+    <button class="close-modal" onclick="closeModal()">
+      <i class="fas fa-times"></i>
+    </button>
+    <div class="modal-header" id="modalHeader">
+      <i class="fas fa-microchip" id="modalIcon"></i>
+      <h2 id="modalTitle">Technology Name</h2>
+    </div>
+    <div class="modal-body" id="modalBody">
+      <!-- Content will be inserted here -->
+    </div>
+  </div>
+</div>
+
+<div class="navbar-wrapper">
+  <div class="container">
+    <nav class="navbar">
+      <a href="landing-page-assignment4.html" class="logo" data-aos="fade-right">
+        <i class="fas fa-cube"></i>
+        <span>SoftCore</span>
+      </a>
+      <a href="landing-page-assignment4.html" class="back-btn" data-aos="fade-left"><i class="fas fa-arrow-left"></i> Back to Home</a>
+    </nav>
+  </div>
+</div>
+
+<div class="container">
+  <div class="page-header">
+    <h1 data-aos="fade-up"><i class="fas fa-cube" style="margin-right: 10px;"></i>Our Technologies</h1>
+    <p data-aos="fade-up" data-aos-delay="200">We use cutting-edge technologies to build scalable and robust solutions</p>
+  </div>
+
+  <div class="tech-grid">
+    <div class="tech-card" data-aos="fade-up" data-aos-delay="100" onclick="showTechDetails('React')">
+      <div class="tech-icon"><i class="fab fa-react"></i></div>
+      <h3>React.js</h3>
+      <p>Modern frontend library for building interactive user interfaces with component-based architecture and virtual DOM.</p>
+      <div class="tech-tags">
+        <span class="tag">Frontend</span>
+        <span class="tag">UI/UX</span>
+        <span class="tag">SPA</span>
+      </div>
+    </div>
+
+    <div class="tech-card" data-aos="fade-up" data-aos-delay="200" onclick="showTechDetails('Node.js')">
+      <div class="tech-icon"><i class="fab fa-node-js"></i></div>
+      <h3>Node.js</h3>
+      <p>JavaScript runtime for building fast and scalable server-side applications, RESTful APIs, and microservices.</p>
+      <div class="tech-tags">
+        <span class="tag">Backend</span>
+        <span class="tag">API</span>
+        <span class="tag">Server</span>
+      </div>
+    </div>
+
+    <div class="tech-card" data-aos="fade-up" data-aos-delay="300" onclick="showTechDetails('Python')">
+      <div class="tech-icon"><i class="fab fa-python"></i></div>
+      <h3>Python</h3>
+      <p>Versatile programming language for AI, machine learning, data analysis, automation, and backend development.</p>
+      <div class="tech-tags">
+        <span class="tag">AI/ML</span>
+        <span class="tag">Data</span>
+        <span class="tag">Backend</span>
+      </div>
+    </div>
+
+    <div class="tech-card" data-aos="fade-up" data-aos-delay="400" onclick="showTechDetails('AWS')">
+      <div class="tech-icon"><i class="fab fa-aws"></i></div>
+      <h3>AWS Cloud</h3>
+      <p>Comprehensive cloud platform offering computing power, storage, databases, and various cloud services.</p>
+      <div class="tech-tags">
+        <span class="tag">Cloud</span>
+        <span class="tag">DevOps</span>
+        <span class="tag">Scalable</span>
+      </div>
+    </div>
+
+    <div class="tech-card" data-aos="fade-up" data-aos-delay="500" onclick="showTechDetails('Docker')">
+      <div class="tech-icon"><i class="fab fa-docker"></i></div>
+      <h3>Docker</h3>
+      <p>Containerization platform for building, shipping, and running applications consistently across environments.</p>
+      <div class="tech-tags">
+        <span class="tag">Containers</span>
+        <span class="tag">DevOps</span>
+        <span class="tag">Deployment</span>
+      </div>
+    </div>
+
+    <div class="tech-card" data-aos="fade-up" data-aos-delay="600" onclick="showTechDetails('MongoDB')">
+      <div class="tech-icon"><i class="fas fa-database"></i></div>
+      <h3>MongoDB</h3>
+      <p>NoSQL database for modern applications with flexible document schema and high performance.</p>
+      <div class="tech-tags">
+        <span class="tag">Database</span>
+        <span class="tag">NoSQL</span>
+        <span class="tag">Cloud</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats-section" data-aos="fade-up">
+    <div class="stats-grid">
+      <div class="stat-item" onclick="showStatDetails('Technologies')">
+        <div class="stat-number">50+</div>
+        <div class="stat-label">Technologies</div>
+      </div>
+      <div class="stat-item" onclick="showStatDetails('Projects')">
+        <div class="stat-number">100+</div>
+        <div class="stat-label">Projects Delivered</div>
+      </div>
+      <div class="stat-item" onclick="showStatDetails('Uptime')">
+        <div class="stat-number">99.9%</div>
+        <div class="stat-label">Uptime</div>
+      </div>
+      <div class="stat-item" onclick="showStatDetails('Support')">
+        <div class="stat-number">24/7</div>
+        <div class="stat-label">Support</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <p>© 2026 SoftCore. All rights reserved. | Powered by Innovation</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>
+// Initialize AOS with mobile-friendly settings
+AOS.init({
+  duration: 800,
+  once: true,
+  mirror: false,
+  offset: 50,
+  disable: window.innerWidth < 768 ? true : false
+});
+
+// Custom Cursor - Only on desktop
+if (window.innerWidth >= 769) {
+  const cursor = document.querySelector('.cursor');
+  const cursorDot = document.querySelector('.cursor-dot');
+
+  document.addEventListener('mousemove', (e) => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+    
+    setTimeout(() => {
+      cursorDot.style.left = e.clientX + 'px';
+      cursorDot.style.top = e.clientY + 'px';
+    }, 50);
+  });
+
+  // Hover effect on interactive elements
+  const interactiveElements = document.querySelectorAll('a, button, .tech-card, .stat-item, .logo, .back-btn');
+
+  interactiveElements.forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.classList.add('hover');
+    });
+    
+    el.addEventListener('mouseleave', () => {
+      cursor.classList.remove('hover');
+    });
+  });
+}
+
+// Modal functions
+const modal = document.getElementById('modal');
+const modalTitle = document.getElementById('modalTitle');
+const modalIcon = document.getElementById('modalIcon');
+const modalBody = document.getElementById('modalBody');
+
+function closeModal() {
+  modal.classList.remove('active');
+  document.body.style.overflow = 'auto';
+}
+
+// Close modal when clicking overlay
+modal.addEventListener('click', (e) => {
+  if (e.target === modal) {
+    closeModal();
+  }
+});
+
+// Close modal with Escape key
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && modal.classList.contains('active')) {
+    closeModal();
+  }
+});
+
+function showTechDetails(tech) {
+  const details = {
+    'React': {
+      icon: 'fab fa-react',
+      title: 'React.js',
+      description: 'A powerful JavaScript library for building modern, interactive user interfaces.',
+      features: [
+        'Component-based architecture for reusability',
+        'Virtual DOM for optimal performance',
+        'Hooks for state and lifecycle management',
+        'React Router for navigation',
+        'Redux Toolkit for global state management',
+        'Next.js for server-side rendering',
+        'React Native for mobile development',
+        'TypeScript support for type safety'
+      ],
+      useCases: 'Perfect for single-page applications, dashboards, e-commerce sites, and progressive web apps.',
+      experience: '5+ years of production experience with enterprise-level React applications.'
+    },
+    'Node.js': {
+      icon: 'fab fa-node-js',
+      title: 'Node.js',
+      description: 'JavaScript runtime built on Chrome\'s V8 engine for building fast, scalable network applications.',
+      features: [
+        'Non-blocking, event-driven architecture',
+        'Express.js for RESTful APIs',
+        'NestJS for enterprise applications',
+        'WebSocket support for real-time apps',
+        'Microservices architecture',
+        'JWT authentication and authorization',
+        'PM2 for process management',
+        'Performance optimization techniques'
+      ],
+      useCases: 'Ideal for API development, real-time applications, microservices, and serverless functions.',
+      experience: '6+ years building high-traffic Node.js applications serving millions of users.'
+    },
+    'Python': {
+      icon: 'fab fa-python',
+      title: 'Python',
+      description: 'Versatile, high-level programming language for everything from web development to AI.',
+      features: [
+        'Django and FastAPI for web development',
+        'TensorFlow and PyTorch for machine learning',
+        'Pandas and NumPy for data analysis',
+        'Scikit-learn for traditional ML algorithms',
+        'Celery for async task processing',
+        'SQLAlchemy ORM for database operations',
+        'Pytest for comprehensive testing',
+        'Type hints for better code quality'
+      ],
+      useCases: 'Excellent for AI/ML projects, data analysis, automation scripts, and backend services.',
+      experience: '7+ years Python expertise with focus on AI, data science, and backend development.'
+    },
+    'AWS': {
+      icon: 'fab fa-aws',
+      title: 'AWS Cloud',
+      description: 'Comprehensive cloud computing platform with over 200 fully-featured services.',
+      features: [
+        'EC2 for scalable computing capacity',
+        'S3 for durable object storage',
+        'Lambda for serverless computing',
+        'RDS and DynamoDB for databases',
+        'CloudFront for content delivery',
+        'API Gateway for API management',
+        'ECS and EKS for container orchestration',
+        'CloudWatch for monitoring and logging'
+      ],
+      useCases: 'Perfect for scalable web applications, data processing, machine learning, and disaster recovery.',
+      experience: 'AWS Certified Solutions Architect with extensive production deployment experience.'
+    },
+    'Docker': {
+      icon: 'fab fa-docker',
+      title: 'Docker',
+      description: 'Platform for developing, shipping, and running applications in containers.',
+      features: [
+        'Containerization for consistent environments',
+        'Docker Compose for multi-container apps',
+        'Multi-stage builds for smaller images',
+        'Docker Hub for image distribution',
+        'Kubernetes integration for orchestration',
+        'Docker Swarm for clustering',
+        'Volume management for data persistence',
+        'Security scanning and best practices'
+      ],
+      useCases: 'Essential for microservices, CI/CD pipelines, development environments, and production deployments.',
+      experience: '5+ years containerizing applications and managing container infrastructure.'
+    },
+    'MongoDB': {
+      icon: 'fas fa-database',
+      title: 'MongoDB',
+      description: 'Leading NoSQL database designed for modern application development.',
+      features: [
+        'Flexible document schema (BSON)',
+        'Horizontal scaling with sharding',
+        'Aggregation pipeline for complex queries',
+        'MongoDB Atlas for cloud deployment',
+        'Full-text search capabilities',
+        'Change streams for real-time data',
+        'ACID transactions support',
+        'Geospatial queries and indexing'
+      ],
+      useCases: 'Great for content management, real-time analytics, IoT data, and mobile applications.',
+      experience: '6+ years designing and optimizing MongoDB databases for high-scale applications.'
+    }
+  };
+  
+  const data = details[tech];
+  if (data) {
+    modalIcon.className = data.icon;
+    modalTitle.textContent = data.title;
+    modalBody.innerHTML = `
+      <p style="font-size: 1.1rem; margin-bottom: 20px;">${data.description}</p>
+      <h3><i class="fas fa-cube"></i>Key Features</h3>
+      <ul>
+        ${data.features.map(f => `<li>${f}</li>`).join('')}
+      </ul>
+      <h3><i class="fas fa-cube"></i>Use Cases</h3>
+      <p>${data.useCases}</p>
+      <h3><i class="fas fa-cube"></i>Our Experience</h3>
+      <p>${data.experience}</p>
+      <div style="margin-top: 30px; padding: 20px; background: linear-gradient(135deg, rgba(6, 182, 212, 0.1), rgba(59, 130, 246, 0.1)); border-radius: 15px; text-align: center; border: 1px solid rgba(6, 182, 212, 0.2);">
+        <p style="font-weight: 600; color: #06b6d4;"><i class="fas fa-cube" style="margin-right: 5px;"></i>Want to use ${tech} in your project?</p>
+        <p>Contact us at <strong>hello@softcore.com</strong></p>
+      </div>
+    `;
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+}
+
+function showStatDetails(stat) {
+  const stats = {
+    'Technologies': {
+      icon: 'fas fa-code',
+      title: '50+ Technologies',
+      description: 'We master a wide range of modern technologies to deliver the best solutions for your needs.',
+      details: [
+        'Frontend: React, Vue, Angular, Svelte',
+        'Backend: Node.js, Python, Java, Go, PHP',
+        'Mobile: React Native, Flutter, Swift, Kotlin',
+        'Database: MongoDB, PostgreSQL, MySQL, Redis',
+        'Cloud: AWS, Azure, Google Cloud, DigitalOcean',
+        'DevOps: Docker, Kubernetes, Jenkins, Terraform',
+        'AI/ML: TensorFlow, PyTorch, Scikit-learn, OpenAI',
+        'CMS: WordPress, Contentful, Strapi, Sanity'
+      ],
+      benefit: 'Our diverse tech stack allows us to choose the perfect tools for your specific requirements.'
+    },
+    'Projects': {
+      icon: 'fas fa-rocket',
+      title: '100+ Projects Delivered',
+      description: 'We have successfully delivered over 100 projects across various industries.',
+      details: [
+        'E-commerce platforms processing millions in transactions',
+        'Healthcare applications serving 500,000+ patients',
+        'FinTech solutions managing billions in assets',
+        'SaaS products with 100,000+ active users',
+        'Enterprise systems for Fortune 500 companies',
+        'Mobile apps with 1M+ downloads',
+        'AI-powered analytics platforms',
+        'Real-time collaboration tools'
+      ],
+      benefit: 'Every project has contributed to our growing expertise and refined development process.'
+    },
+    'Uptime': {
+      icon: 'fas fa-check-circle',
+      title: '99.9% Uptime Guarantee',
+      description: 'Our infrastructure is designed for maximum reliability and availability.',
+      details: [
+        'Multi-region deployment strategy',
+        'Automatic failover and redundancy',
+        '24/7 monitoring and alerting',
+        'Proactive performance optimization',
+        'Regular security audits and updates',
+        'DDoS protection and mitigation',
+        'Automated backup and recovery',
+        'Scalable architecture to handle traffic spikes'
+      ],
+      benefit: 'Your applications stay online and responsive, ensuring uninterrupted business operations.'
+    },
+    'Support': {
+      icon: 'fas fa-headset',
+      title: '24/7 Expert Support',
+      description: 'Round-the-clock support from our team of experienced developers.',
+      details: [
+        'Dedicated support team available 24/7/365',
+        'Average response time under 15 minutes',
+        'Emergency hotline for critical issues',
+        'Regular maintenance and health checks',
+        'Comprehensive documentation and guides',
+        'Proactive monitoring and alerts',
+        'Monthly performance review meetings',
+        'Priority support for enterprise clients'
+      ],
+      benefit: 'Peace of mind knowing that expert help is always just a call or message away.'
+    }
+  };
+  
+  const data = stats[stat];
+  if (data) {
+    modalIcon.className = data.icon;
+    modalTitle.textContent = data.title;
+    modalBody.innerHTML = `
+      <p style="font-size: 1.1rem; margin-bottom: 20px;">${data.description}</p>
+      <h3><i class="fas fa-cube"></i>What This Includes</h3>
+      <ul>
+        ${data.details.map(d => `<li>${d}</li>`).join('')}
+      </ul>
+      <h3><i class="fas fa-cube"></i>Key Benefit</h3>
+      <p>${data.benefit}</p>
+    `;
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+}
+
+// Animate stats numbers - only on desktop
+if (window.innerWidth >= 1024) {
+  const statNumbers = document.querySelectorAll('.stat-number');
+  statNumbers.forEach(stat => {
+    stat.addEventListener('mouseenter', function() {
+      this.style.transform = 'scale(1.2)';
+      this.style.transition = 'transform 0.3s ease';
+    });
+    
+    stat.addEventListener('mouseleave', function() {
+      this.style.transform = 'scale(1)';
+    });
+  });
+}
+
+// Handle orientation change
+window.addEventListener('orientationchange', function() {
+  setTimeout(() => {
+    if (modal.classList.contains('active')) {
+      modal.scrollTop = 0;
+    }
+  }, 100);
+});
+</script>
+
+</body>
+</html>
